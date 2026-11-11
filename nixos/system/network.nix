@@ -16,6 +16,8 @@
       default = "http://127.0.0.1:8080";
       noProxy = "127.0.0.1,localhost,*.local,10.0.0.0/8,192.168.0.0/16";
     };
+
+    firewall.interfaces."pi0".allowedTCPPorts = [ 11434 ];
   };
 
   systemd.services.spoofdpi = {

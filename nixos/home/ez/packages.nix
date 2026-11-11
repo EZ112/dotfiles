@@ -6,7 +6,6 @@
     font-manager # Font
     libnotify # Notification
     pcmanfm # File manager
-    claude-code # AI
     obsidian # Docs
     dbeaver-bin # DB Client
 

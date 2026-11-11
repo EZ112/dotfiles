@@ -21,13 +21,6 @@ let
 in
 {
   home = {
-    file = mkDotfileLinks {
-      files = {
-        ".claude/skills" = "ai/claude/skills";
-      };
-      store = false;
-    };
-
     activation = {
       initQmlls = lib.hm.dag.entryAfter [ "writeBoundary" "linkGeneration" ] ''
         if [ ! -f "$HOME/.config/quickshell/.qmlls.ini" ]; then

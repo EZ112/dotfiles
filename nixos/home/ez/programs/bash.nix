@@ -8,6 +8,7 @@
       nrs = "sudo nixos-rebuild switch --flake $HOME/dotfiles#$(hostname)";
       ncg = "sudo nix-collect-garbage -d && nix-collect-garbage -d";
       smt = "sudo systemd-manager-tui";
+      pi-box = "HOST_IP=$(hostname -I | cut -d' ' -f1) docker compose -f ~/dotfiles/docker/pi/compose.yaml";
     };
   };
 }

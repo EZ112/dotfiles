@@ -1,0 +1,34 @@
+services:
+  pi:
+    build: .
+    image: pi-agent:local
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    user: "0:0"
+    environment:
+      - HOME=/home/node
+      - EDITOR=nvim
+      - VISUAL=nvim
+      - PULSE_SERVER=unix:/tmp/pulse-socket
+    volumes:
+      - ${PWD}:/workspace
+      - pi-home:/home/node/.pi
+      - ${HOME}/dotfiles/docker/pi/models.json:/home/node/.pi/agent/models.json:ro
+      - ${HOME}/dotfiles/ai/skills:/home/node/.pi/agent/skills:ro
+      - ${XDG_RUNTIME_DIR}/pulse/native:/tmp/pulse-socket
+      - ${HOME}/.config/nvim:/home/node/.config/nvim:ro
+      - nvim-data:/home/node/.local/share/nvim
+      - nvim-state:/home/node/.local/state/nvim
+    extra_hosts:
+      - "host.docker.internal:${HOST_IP:-127.0.0.1}"
+
+networks:
+  default:
+    driver_opts:
+      com.docker.network.bridge.name: pi0
+
+volumes:
+  pi-home:
+  nvim-data:
+  nvim-state:
