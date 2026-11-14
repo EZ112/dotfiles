@@ -25,17 +25,13 @@ PanelWindow {
                 verticalCenter: parent.verticalCenter
             }
 
-            Workspaces {
-                anchors.centerIn: parent
-            }
+            Workspaces {}
         }
 
         BarSection {
             anchors.centerIn: parent
 
-            Datetime {
-                anchors.centerIn: parent
-            }
+            Datetime {}
         }
 
         BarSection {
@@ -45,7 +41,6 @@ PanelWindow {
             }
 
             RowLayout {
-                anchors.centerIn: parent
                 spacing: 8
 
                 Bluetooth {}
