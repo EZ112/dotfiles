@@ -12,7 +12,8 @@ Scope {
     }
 
     Connections {
-        target: Pipewire.defaultAudioSink?.audio
+        target: Pipewire.defaultAudioSink?.audio ?? null
+        ignoreUnknownSignals: true
 
         function onVolumeChanged() {
             root.showOsd = true;
