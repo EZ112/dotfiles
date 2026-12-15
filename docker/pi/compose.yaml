@@ -11,15 +11,18 @@ services:
       - EDITOR=nvim
       - VISUAL=nvim
       - PULSE_SERVER=unix:/tmp/pulse-socket
+      - PATH=${PATH}:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     volumes:
       - ${PWD}:/workspace
       - pi-home:/home/node/.pi
-      - ${HOME}/dotfiles/docker/pi/models.json:/home/node/.pi/agent/models.json:ro
+      - ${HOME}/dotfiles/docker/pi/agent/models.json:/home/node/.pi/agent/models.json:ro
+      - ${HOME}/dotfiles/docker/pi/agent/settings.json:/home/node/.pi/agent/settings.json:ro
       - ${HOME}/dotfiles/ai/skills:/home/node/.pi/agent/skills:ro
       - ${XDG_RUNTIME_DIR}/pulse/native:/tmp/pulse-socket
       - ${HOME}/.config/nvim:/home/node/.config/nvim:ro
       - nvim-data:/home/node/.local/share/nvim
       - nvim-state:/home/node/.local/state/nvim
+      - /nix:/nix:ro
     extra_hosts:
       - "host.docker.internal:${HOST_IP:-127.0.0.1}"
 

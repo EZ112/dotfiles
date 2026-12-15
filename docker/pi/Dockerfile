@@ -27,8 +27,8 @@ RUN mkdir -p /home/node/.pi/agent && chown -R node:node /home/node/.pi
 USER node
 RUN pi install npm:pi-vim
 RUN pi install npm:@tintinweb/pi-subagents
-RUN pi install npm:@juicesharp/rpiv-i18n
-RUN pi install npm:@juicesharp/rpiv-voice
+RUN pi install npm:pi-context-view
+RUN pi install npm:context-mode
 
 WORKDIR /workspace
 ENTRYPOINT ["pi"]

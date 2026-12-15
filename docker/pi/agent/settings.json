@@ -1,0 +1,14 @@
+{
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 8192,
+    "keepRecentTokens": 12000
+  },
+  "packages": [
+    "npm:pi-vim",
+    "npm:@tintinweb/pi-subagents",
+    "npm:pi-context-view",
+    "npm:context-mode",
+    "npm:pi-web-access"
+  ]
+}
