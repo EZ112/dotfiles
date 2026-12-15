@@ -5,6 +5,7 @@
     shortcut = "Space";
     baseIndex = 1;
     escapeTime = 0;
+    terminal = "tmux-256color";
     plugins = with pkgs; [
       tmuxPlugins.gruvbox
     ];

@@ -12,6 +12,9 @@
     # Compiler
     gcc
 
+    # Parser
+    tree-sitter
+
     # Calendar
     gcalcli
 
