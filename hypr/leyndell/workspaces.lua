@@ -1,15 +1,25 @@
 local utils = require("utils")
 
-local monitor_rules = { { output = "", mode = "preferred", position = "auto", scale = "auto" } }
-local workspace_rules = {
-	{ workspace = "1", monitor = "HDMI-A-1", default = true },
-	{ workspace = "2", monitor = "DP-3", default = true },
-	{ workspace = "3", monitor = "DP-3" },
-	{ workspace = "4", monitor = "DP-3" },
-	{ workspace = "5", monitor = "DP-3" },
-	{ workspace = "9", monitor = "HDMI-A-1" },
-	{ workspace = "10", monitor = "HDMI-A-1" },
+local monitors = {
+	primary = "DP-3",
+	secondary = "HDMI-A-1",
 }
+
+---@type HL.MonitorSpec[]
+local monitor_rules = { { output = "", mode = "preferred", position = "auto", scale = "auto" } }
+
+---@type HL.WorkspaceRuleSpec[]
+local workspace_rules = {
+	{ workspace = "1", monitor = monitors.secondary, default = true },
+	{ workspace = "2", monitor = monitors.primary, default = true },
+	{ workspace = "3", monitor = monitors.primary },
+	{ workspace = "4", monitor = monitors.primary },
+	{ workspace = "5", monitor = monitors.primary },
+	{ workspace = "9", monitor = monitors.secondary },
+	{ workspace = "10", monitor = monitors.secondary },
+}
+
+---@type HL.WindowRuleSpec[]
 local window_rules = {
 	{
 		name = "brave-browser",
@@ -33,12 +43,16 @@ local window_rules = {
 	},
 	{ name = "godot-editor", match = { class = "Godot" }, workspace = "3" },
 }
-local device_rules = {
-	{
-		name = "hid-256c:006d",
-		output = "DP-3",
-	},
+
+local tablets = {
+	"hid-256c:006d-pen",
 }
+
+---@type HL.DeviceSpec[]
+local device_rules = {}
+for _, name in ipairs(tablets) do
+	table.insert(device_rules, { name = name, output = monitors.primary })
+end
 
 utils.apply_all_rules({
 	{ hl.monitor, monitor_rules },

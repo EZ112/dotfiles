@@ -1,7 +1,12 @@
 local utils = require("utils")
 
-local monitor_rules = { { output = "eDP-1", mode = "preferred", position = "auto", scale = 1.25 } }
-local workspace_rules = { { workspace = "1", monitor = "eDP-1", default = true } }
+local monitors = {
+	primary = "eDP-1",
+	secondary = "HDMI-A-1",
+}
+
+local monitor_rules = { { output = monitors.primary, mode = "preferred", position = "auto", scale = 1.25 } }
+local workspace_rules = { { workspace = "1", monitor = monitors.primary, default = true } }
 local window_rules = {
 	{
 		name = "kitty",
