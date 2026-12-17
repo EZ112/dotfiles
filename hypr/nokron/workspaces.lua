@@ -5,13 +5,18 @@ local monitors = {
 	secondary = "HDMI-A-1",
 }
 
+---@type HL.MonitorSpec[]
 local monitor_rules = { { output = monitors.primary, mode = "preferred", position = "auto", scale = 1.25 } }
+
+---@type HL.WorkspaceRuleSpec[]
 local workspace_rules = { { workspace = "1", monitor = monitors.primary, default = true } }
+
+---@type HL.WindowRuleSpec[]
 local window_rules = {
 	{
 		name = "kitty",
 		match = { class = "^(kitty)$" },
-		workspace = "1",
+		workspace = "2",
 	},
 	{
 		name = "picture-in-picture",
@@ -19,17 +24,19 @@ local window_rules = {
 		float = true,
 		pin = true,
 		move = "((monitor_w-window_w)-10) ((monitor_h-window_h)-10)",
-		workspace = "1",
+		workspace = "2",
 	},
 	{
 		name = "brave-browser",
 		match = { class = "^(brave-browser)$" },
 		no_initial_focus = true,
 		group = "set always",
-		workspace = "2",
+		workspace = "1",
 	},
 	{ name = "godot-editor", match = { class = "Godot" }, workspace = "3" },
 }
+
+---@type HL.DeviceSpec[]
 local device_rules = {
 	{
 		name = "wacom-hid-521c-finger",
